@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portail Unifié de Big Brother</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="paranoia-0">
+    <!-- Couches d'ambiance -->
+    <div class="noise"></div>
+    <div class="scanlines"></div>
+
+    <!-- surveillance -->
+    <aside class="watchtower">
+      <div class="watchtower__frame">
+        <div class="watchtower__label">SURVEILLANCE ACTIVE</div>
+        <div class="eye" id="tracking-eye">
+          <div class="eye__iris">
+            <div class="eye__pupil"></div>
+          </div>
+        </div>
+        <span id="target-status" hidden>citoyen authentifié</span>
+        <div class="camera-controls" id="camera-controls" hidden>
+          <p class="camera-status" id="camera-status">
+            Caméra inactive. Aucun flux vidéo n'est utilisé.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="notification-stack" id="notification-stack" aria-live="polite"></div>
+
+    <!-- Parcours principal -->
+    <main class="app-shell">
+      <!-- Écran d'introduction -->
+      <section class="screen screen--active" id="intro-screen">
+        <article class="intro-card">
+          <div class="panel__header">
+            <h2>Bienvenue dans l'expérience « 1984 »</h2>
+          </div>
+          <div class="intro-copy">
+            <p>
+              Cette expérience interactive s'inspire du roman <em>1984</em> de George Orwell et
+              vous plonge dans une version fictive d'Océania, une société où l'État contrôle tous
+              les aspects de la vie quotidienne.
+            </p>
+            <p>
+              Vous allez accéder au portail officiel du gouvernement de Big Brother, une plateforme
+              unique regroupant l'ensemble des services indispensables aux citoyens : travail,
+              banque, communication, archives, informations et tâches civiques.
+            </p>
+            <p>
+              Au cours de votre exploration, vous serez amené à interagir avec cet univers, à
+              accomplir certaines missions et à découvrir progressivement les mécanismes qui
+              régissent cette société.
+            </p>
+            <p>
+              L'objectif n'est pas de gagner ou de perdre, mais de vivre une expérience immersive
+              qui questionne plusieurs thèmes au cœur du roman :
+            </p>
+            <ul class="intro-list">
+              <li>la surveillance permanente ;</li>
+              <li>le contrôle de l'information ;</li>
+              <li>la manipulation de la vérité ;</li>
+              <li>la place de l'individu face au pouvoir ;</li>
+              <li>la frontière entre sécurité et liberté.</li>
+            </ul>
+            <p>
+              Certaines fonctionnalités de votre appareil (micro, caméra ou interactions
+              utilisateur) pourront être utilisées à des fins immersives afin de renforcer
+              l'expérience. Aucune donnée personnelle n'est collectée ou conservée.
+            </p>
+            <p>
+              Cette œuvre est une interprétation artistique et pédagogique inspirée de l'univers
+              imaginé par George Orwell. Elle a pour vocation de sensibiliser aux enjeux liés au
+              contrôle, à la désinformation et aux technologies de surveillance dans nos sociétés
+              contemporaines.
+            </p>
+          </div>
+          <div class="intro-footer">
+            <p><strong>Big Brother vous souhaite la bienvenue.</strong></p>
+            <p><strong>Le Parti veille sur vous.</strong></p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="button button--primary" id="intro-confirm-button">
+              J'ai pris connaissance de l'avis citoyen
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Écran d'authentification -->
+      <section class="screen" id="auth-screen" aria-hidden="true">
+        <div class="hero-panel">
+          <p class="hero-panel__eyebrow">PLATEFORME OFFICIELLE DU GOUVERNEMENT CENTRAL</p>
+          <h1>BIG BROTHER VOUS PROTÈGE</h1>
+          <p class="hero-panel__lead">
+            Tous les services de la vie citoyenne sont regroupés dans une interface
+            sécurisée, utile et
+            <span class="redacted-word" data-redact-word="liberté">liberté</span>.
+          </p>
+          <div class="slogan-grid">
+            <div>LA LIBERTÉ EST UNE ERREUR</div>
+            <div>L'OBÉISSANCE EST UNE PREUVE DE SANTÉ</div>
+            <div>VOTRE CONFIANCE CITOYENNE EST EN COURS D'ANALYSE</div>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-card__header">
+            <h2>Connexion citoyenne obligatoire</h2>
+            <p>Identification Miniver, accès centralisé, conformité continue.</p>
+          </div>
+
+          <form id="login-form" class="auth-form">
+            <label>
+              Identifiant citoyen
+              <input
+                type="text"
+                id="citizen-id"
+                name="citizen-id"
+                placeholder="EX: BB-4420-A"
+                required
+              />
+            </label>
+            <label>
+              Phrase de conformité
+              <input
+                type="password"
+                id="citizen-pass"
+                name="citizen-pass"
+                placeholder="••••••••••"
+                required
+              />
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="loyalty-check" required />
+              <span>Je consens à l'analyse comportementale continue.</span>
+            </label>
+            <button type="submit" class="button button--primary">Entrer dans le portail</button>
+          </form>
+
+          <div class="auth-meta">
+            <p>Minipax recommande une respiration calme pendant le diagnostic.</p>
+            <p>Tout refus de traitement constitue un indicateur d'ownlife.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Écran de scan -->
+      <section class="screen screen--scan" id="scan-screen" aria-hidden="true">
+        <div class="scan-card">
+          <p class="hero-panel__eyebrow">AUTHENTIFICATION VALIDÉE</p>
+          <h2>Analyse intégrale en cours</h2>
+          <div class="progress-shell">
+            <div class="progress-bar">
+              <div class="progress-bar__fill" id="scan-progress"></div>
+            </div>
+            <div class="progress-readout"><span id="scan-percent">0</span>%</div>
+          </div>
+          <ul class="scan-log" id="scan-log">
+            <li>Connexion au registre central...</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Tableau de bord principal -->
+      <section class="screen" id="dashboard-screen" aria-hidden="true">
+        <header class="dashboard-header">
+          <div>
+            <p class="hero-panel__eyebrow">TABLEAU DE BORD CITOYEN</p>
+            <h2 id="dashboard-title">Citoyen en attente d'évaluation</h2>
+          </div>
+          <div class="status-rack">
+            <div class="status-pill">
+              Niveau social
+              <strong id="social-level">OUTER PARTY</strong>
+            </div>
+            <div class="status-pill">
+              Score de confiance
+              <strong id="citizen-score">740</strong>
+            </div>
+            <div class="status-pill">
+              Observation
+              <strong id="suspicion-state">NORMALE</strong>
+            </div>
+          </div>
+        </header>
+
+        <!-- Résumé global -->
+        <section class="dashboard-progress">
+          <article class="panel dashboard-progress__panel">
+            <div class="dashboard-progress__grid">
+              <div class="dashboard-progress__item">
+                <span>Chapitre</span>
+                <strong id="global-chapter-label">Chapitre 1</strong>
+              </div>
+              <div class="dashboard-progress__item">
+                <span>Fragments</span>
+                <strong id="global-fragment-count">0/8</strong>
+              </div>
+              <div class="dashboard-progress__item">
+                <span>Anomalies</span>
+                <strong id="global-anomaly-count">0/5</strong>
+              </div>
+              <div class="dashboard-progress__item">
+                <span>Dossiers secrets</span>
+                <strong id="global-secret-count">0/3</strong>
+              </div>
+              <div class="dashboard-progress__item dashboard-progress__item--wide">
+                <span>Salle 101</span>
+                <strong id="global-room101-state">Verrouillée</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Navigation et modules -->
+        <section class="dashboard-shell">
+          <aside class="panel portal-menu">
+            <div class="panel__header">
+              <h3>Menu central</h3>
+              <span class="tag">Navigation</span>
+            </div>
+            <div class="portal-menu__stack">
+              <button class="menu-button is-active" data-view="home">Accueil</button>
+              <button class="menu-button" data-view="search" hidden>Recherche interne</button>
+              <button class="menu-button" data-view="bank">Banque</button>
+              <button class="menu-button" data-view="work">Travail</button>
+              <button class="menu-button" data-view="health" hidden>Santé</button>
+              <button class="menu-button" data-view="messages" hidden>Messagerie</button>
+              <button class="menu-button" data-view="ration" hidden>Rationnement</button>
+              <button class="menu-button" data-view="purchase-history" hidden>Historique des achats</button>
+              <button class="menu-button" data-view="travel" hidden>Déplacements</button>
+              <button class="menu-button" data-view="archives">Archives</button>
+              <button class="menu-button menu-button--sealed" id="room-101-button" data-view="room-101" hidden>Salle 101</button>
+              <button class="menu-button" data-view="control" hidden>Centre de contrôle</button>
+              <button class="menu-button" data-view="oath" hidden>Serment citoyen</button>
+              <button class="menu-button" data-view="ghost" hidden>Traces résiduelles</button>
+            </div>
+          </aside>
+
+          <div class="portal-stage">
+            <!-- Vue Accueil -->
+            <section class="portal-view portal-view--active" data-view="home">
+              <div class="overview-grid">
+                <article class="panel citizen-card">
+                  <div class="panel__header">
+                    <h3>Profil citoyen</h3>
+                    <span class="tag">Doubplusbon</span>
+                  </div>
+                  <p><strong>Identifiant :</strong> <span id="citizen-display">BB-0000</span></p>
+                  <p><strong>Affectation :</strong> Ministère de la Vérité / révision ordinaire</p>
+                  <p><strong>Quota alimentaire :</strong> <span id="ration-value">72</span>% distribué</p>
+                  <p><strong>Accès mobilité :</strong> Secteurs 3, 4, 8</p>
+                  <div class="meter">
+                    <span>Confiance</span>
+                    <div class="meter__bar">
+                      <div class="meter__fill" id="score-fill"></div>
+                    </div>
+                  </div>
+                  <div class="meter">
+                    <span>Charge de surveillance</span>
+                    <div class="meter__bar meter__bar--alert">
+                      <div class="meter__fill" id="paranoia-fill"></div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="quest-hotspot quest-hotspot--home"
+                    id="quest-hotspot-home"
+                    data-hotspot-record-id="fragment-identite-winston-a"
+                    hidden
+                    aria-label="Zone d'archive cachée"
+                  ></button>
+                </article>
+
+                <article class="panel activity-feed">
+                  <div class="panel__header">
+                    <h3>Journal d'observation</h3>
+                    <span class="tag">Minilove</span>
+                  </div>
+                  <ul id="activity-feed">
+                    <li>Session ouverte. Analyse faciale simulée validée.</li>
+                    <li>Historique d'achats synchronisé avec les registres de quartier.</li>
+                    <li>Rappel : toute demande de déplacement est vérifiée rétroactivement.</li>
+                  </ul>
+                </article>
+
+                <article class="panel score-rules">
+                  <div class="panel__header">
+                    <h3>Niveaux sociaux</h3>
+                    <span class="tag">Miniver</span>
+                  </div>
+                  <ul>
+                    <li><strong>INNER PARTY</strong> : 86+ accès avancé, privilèges narratifs.</li>
+                    <li><strong>PARTY CENTRAL</strong> : 70+ statut stable, contrôle renforcé.</li>
+                    <li><strong>OUTER PARTY</strong> : 50+ services partiels, surveillance dense.</li>
+                    <li><strong>SOUS OBSERVATION</strong> : moins de 50, restrictions automatiques.</li>
+                  </ul>
+                </article>
+
+                <article class="panel objective-panel">
+                  <div class="panel__header">
+                    <h3>Enquête en cours</h3>
+                    <span class="tag">Audit interne</span>
+                  </div>
+                  <div class="objective-panel__status" id="quest-signal-status">SURVEILLANCE PASSIVE</div>
+                  <p class="objective-panel__lock" id="quest-signal-hint">
+                    Le Ministère de la Vérité recommande d'ignorer ces anomalies.
+                  </p>
+                  <div class="objective-current">
+                    <strong id="objective-current-title">ENQUÊTE EN COURS</strong>
+                    <p id="objective-current-copy">
+                      Des incohérences administratives ont été détectées. Commencez par examiner la Banque et les Archives.
+                    </p>
+                  </div>
+                  <div class="quest-kpi-grid">
+                    <article class="quest-kpi">
+                      <span>ANOMALIES DÉTECTÉES</span>
+                      <strong id="anomaly-count">0/5</strong>
+                    </article>
+                    <article class="quest-kpi">
+                      <span>FRAGMENTS RÉCUPÉRÉS</span>
+                      <strong id="fragment-count">0/8</strong>
+                    </article>
+                    <article class="quest-kpi">
+                      <span>DOSSIERS SECRETS</span>
+                      <strong id="dossier-secret-count">0/3</strong>
+                    </article>
+                    <article class="quest-kpi quest-kpi--full">
+                      <span>VÉRITÉ RETROUVÉE</span>
+                      <strong id="truth-percent">0 %</strong>
+                      <div class="truth-meter">
+                        <div class="truth-meter__fill" id="truth-fill"></div>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="objective-hint-list" id="objective-hint-list"></div>
+                </article>
+
+                <article class="panel observatory-panel">
+                  <div class="panel__header">
+                    <h3>Observatoire des incohérences</h3>
+                    <span class="tag">Progression</span>
+                  </div>
+                  <div class="observatory-reference" id="reference-6079-status">
+                    Référence statistique : aucune anomalie détectée.
+                  </div>
+                  <div class="observatory-list" id="observatory-list"></div>
+                </article>
+
+                <article class="panel assistant-panel">
+                  <div class="panel__header">
+                    <h3>Assistant gouvernemental</h3>
+                    <span class="tag" id="current-act-title">Chapitre 1</span>
+                  </div>
+                  <p class="assistant-panel__lead" id="current-act-note">
+                    Premières incohérences administratives.
+                  </p>
+                  <div class="assistant-panel__message" id="assistant-message">
+                    Citoyen, aucune incohérence critique n'est actuellement retenue contre votre profil.
+                  </div>
+                  <div class="chapter-progress-list" id="chapter-progress-list"></div>
+                  <div class="room101-teaser" id="room101-teaser">
+                    <strong>██████████████</strong>
+                    <span>SALLE 101</span>
+                    <p>ACCÈS INTERDIT</p>
+                    <small>Conditions inconnues</small>
+                  </div>
+                </article>
+
+                <article class="panel loyalty-panel">
+                  <div class="panel__header">
+                    <h3>Distinctions civiques</h3>
+                    <span class="tag">Réhabilitation</span>
+                  </div>
+                  <div class="loyalty-status-note" id="loyalty-status-note">
+                    Dossier loyal stable. Les bonnes conduites peuvent compenser provisoirement une curiosité excessive.
+                  </div>
+                  <div class="loyalty-badge-list" id="loyalty-badge-list"></div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Vue Recherche interne -->
+            <section class="portal-view" data-view="search">
+              <section class="command-strip">
+                <div class="command-strip__left">
+                  <p>“Toute pensée non déclarée est une dette envers Big Brother.”</p>
+                </div>
+                <form id="surveillance-search" class="surveillance-search">
+                  <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Rechercher un service, un document, un nom..."
+                    aria-label="Rechercher dans le portail"
+                  />
+                  <button type="submit" class="button button--ghost">Analyser</button>
+                </form>
+              </section>
+              <div class="search-suggestion-row" id="search-suggestion-row"></div>
+
+              <section class="registry-grid">
+                <article class="panel registry-panel">
+                  <div class="panel__header">
+                    <h3>Résultats documentaires</h3>
+                    <span class="tag">Base locale</span>
+                  </div>
+                  <div class="search-meta" id="search-meta">
+                    Base synchronisée. Entrez un mot-clé pour interroger les registres internes.
+                  </div>
+                  <div class="search-results" id="search-results"></div>
+                </article>
+
+                <article class="panel dossier-panel">
+                  <div class="panel__header">
+                    <h3>Visionneuse documentaire</h3>
+                    <span class="tag">Filtrage actif</span>
+                  </div>
+                  <div class="document-viewer" id="document-viewer">
+                    Sélectionnez un document pour le lire. Certains termes sont automatiquement corrigés.
+                  </div>
+                </article>
+              </section>
+            </section>
+
+            <!-- Vue Banque -->
+            <section class="portal-view" data-view="bank">
+              <section class="bank-shell">
+                <article class="panel bank-panel" data-module="bank">
+                  <div class="panel__header">
+                    <h3>Banque</h3>
+                    <span class="tag">Crédit loyal</span>
+                  </div>
+                  <p>Compte central, prélèvements de solidarité, relevés automatiques.</p>
+                  <div class="action-row">
+                    <button
+                      class="button button--secondary action-button"
+                      data-action="bank-statement"
+                      data-score="2"
+                    >
+                      Voir les transactions
+                    </button>
+                    <button
+                      class="button button--ghost action-button"
+                      data-action="bank-review"
+                      data-score="-6"
+                    >
+                      Contester un prélèvement
+                    </button>
+                  </div>
+                  <div class="bank-summary">
+                    <article class="bank-stat">
+                      <span>Solde régulé</span>
+                      <strong id="bank-balance">0,00 ₵</strong>
+                    </article>
+                    <article class="bank-stat">
+                      <span>Crédits visibles</span>
+                      <strong id="bank-credit-total">0,00 ₵</strong>
+                    </article>
+                    <article class="bank-stat">
+                      <span>Débits visibles</span>
+                      <strong id="bank-debit-total">0,00 ₵</strong>
+                    </article>
+                  </div>
+                  <div class="bank-transaction-list" id="bank-transaction-list"></div>
+                </article>
+
+                <article class="panel bank-viewer-panel">
+                  <div class="panel__header">
+                    <h3 id="bank-viewer-title">Transaction sélectionnée</h3>
+                    <span class="tag" id="bank-viewer-state">Lecture standard</span>
+                  </div>
+                  <div class="bank-viewer" id="bank-viewer">
+                    Sélectionnez une transaction pour consulter la trace financière complète. Certaines écritures peuvent être reclassifiées.
+                  </div>
+                </article>
+              </section>
+            </section>
+
+            <!-- Vue Travail -->
+            <section class="portal-view" data-view="work">
+              <section class="work-shell">
+                <div class="work-main">
+                  <article class="panel work-profile-panel">
+                    <div class="panel__header">
+                      <h3>Ministère du Travail et de la Productivité</h3>
+                      <span class="tag">Service permanent</span>
+                    </div>
+                    <p class="work-slogan" id="work-slogan">
+                      "Travailler, c'est servir."
+                    </p>
+                    <div class="work-profile-grid" id="work-profile-grid"></div>
+                    <div class="work-performance-card">
+                      <div class="panel__header">
+                        <h4>Productivité du jour</h4>
+                        <span class="tag" id="work-progress-readout">████████░░ 86%</span>
+                      </div>
+                      <div class="work-performance-grid" id="work-performance-grid"></div>
+                      <div class="work-progress-meter" aria-hidden="true">
+                        <div class="work-progress-meter__fill" id="work-performance-fill"></div>
+                      </div>
+                    </div>
+                    <div class="work-time-grid" id="work-time-grid"></div>
+                  </article>
+
+                  <article class="panel work-mission-panel">
+                    <div class="panel__header">
+                      <h3>Tâches assignées</h3>
+                      <span class="tag">Priorité haute</span>
+                    </div>
+                    <div class="work-task-list" id="work-task-list"></div>
+                    <div class="work-mission-compare">
+                      <article class="work-mission-card">
+                        <span>Version originale</span>
+                        <p>La production de chocolat est passée de 30 à 20 grammes.</p>
+                      </article>
+                      <article class="work-mission-card">
+                        <span>Version officielle</span>
+                        <p>La production de chocolat a augmenté à 20 grammes.</p>
+                      </article>
+                    </div>
+                    <div class="action-row">
+                      <button class="button button--secondary" id="work-mission-button">
+                        Valider la correction
+                      </button>
+                      <button
+                        class="button button--secondary action-button"
+                        data-action="work-stat"
+                        data-score="1"
+                      >
+                        Valider une statistique
+                      </button>
+                      <button
+                        class="button button--secondary action-button"
+                        data-action="work-report"
+                        data-score="1"
+                      >
+                        Approuver un rapport
+                      </button>
+                      <button
+                        class="button button--ghost action-button"
+                        data-action="work-bulletin"
+                        data-score="1"
+                      >
+                        Lire le bulletin officiel
+                      </button>
+                      <button
+                        class="button button--ghost action-button"
+                        data-action="work-delay"
+                        data-score="-4"
+                      >
+                        Signaler une fatigue
+                      </button>
+                    </div>
+                    <div class="work-daily-list" id="work-daily-list"></div>
+                  </article>
+
+                  <article class="panel work-review-panel">
+                    <div class="panel__header">
+                      <h3>Évaluation annuelle</h3>
+                      <span class="tag">1984</span>
+                    </div>
+                    <div class="work-evaluation-list" id="work-evaluation-list"></div>
+                    <div class="work-salary-grid" id="work-salary-grid"></div>
+                    <div class="work-behavior-list" id="work-behavior-list"></div>
+                  </article>
+                </div>
+
+                <div class="work-side">
+                  <article class="panel work-surveillance-panel">
+                    <div class="panel__header">
+                      <h3>Surveillance professionnelle</h3>
+                      <span class="tag">Activité récente</span>
+                    </div>
+                    <div class="work-surveillance-list" id="work-surveillance-list"></div>
+                    <div class="work-subsection">
+                      <h4>Récompenses</h4>
+                      <div class="work-rewards-list" id="work-rewards-list"></div>
+                    </div>
+                    <div class="work-subsection">
+                      <h4>Sanctions</h4>
+                      <div class="work-sanctions-list" id="work-sanctions-list"></div>
+                    </div>
+                  </article>
+
+                  <article class="panel work-history-panel">
+                    <div class="panel__header">
+                      <h3>Historique de carrière</h3>
+                      <span class="tag">Registre employé</span>
+                    </div>
+                    <div class="work-career-list" id="work-career-list"></div>
+                    <div class="work-record-list" id="work-record-list"></div>
+                  </article>
+
+                  <article class="panel work-camera-panel">
+                    <div class="panel__header">
+                      <h3>Caméra de poste</h3>
+                      <span class="tag">Surveillance active</span>
+                    </div>
+                    <div class="work-camera-status" id="work-camera-status">
+                      Surveillance active. Le poste de travail reste visible du ministère.
+                    </div>
+                    <div class="action-row">
+                      <button class="button button--secondary" id="work-camera-button">
+                        Analyser le comportement
+                      </button>
+                      <button
+                        class="button button--ghost action-button"
+                        data-action="work-report"
+                        data-score="3"
+                      >
+                        Valider le quota
+                      </button>
+                    </div>
+                    <div class="work-supervisor-message" id="work-supervisor-message"></div>
+                  </article>
+
+                  <article class="panel work-viewer-panel">
+                    <div class="panel__header">
+                      <h3 id="work-viewer-title">Dossier professionnel</h3>
+                      <span class="tag" id="work-viewer-state">Observation passive</span>
+                    </div>
+                    <div class="work-viewer" id="work-viewer">
+                      Sélectionnez un dossier, une mission ou une trace professionnelle pour consulter la version administrative autorisée.
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </section>
+
+            <!-- Vue Santé -->
+            <section class="portal-view" data-view="health">
+              <section class="health-shell">
+                <div class="health-main">
+                  <article class="panel health-profile-panel">
+                    <div class="panel__header">
+                      <h3>Ministère de la Santé et du Bien-être National</h3>
+                      <span class="tag">Bioconformité</span>
+                    </div>
+                    <p class="health-slogan" id="health-slogan">
+                      "Un citoyen en bonne santé est un citoyen obéissant."
+                    </p>
+                    <div class="health-profile-grid" id="health-profile-grid"></div>
+                    <div class="health-vitals-grid" id="health-vitals-grid"></div>
+                    <div class="action-row">
+                      <button
+                        class="button button--secondary action-button"
+                        data-action="health-scan"
+                        data-score="1"
+                      >
+                        Lancer un scan
+                      </button>
+                      <button
+                        class="button button--ghost action-button"
+                        data-action="health-anxiety"
+                        data-score="-4"
+                      >
+                        Déclarer une anxiété
+                      </button>
+                    </div>
+                  </article>
+
+                  <article class="panel health-psych-panel">
+                    <div class="panel__header">
+                      <h3>Évaluation psychologique</h3>
+                      <span class="tag">Rapport automatique</span>
+                    </div>
+                    <div class="health-eval-list" id="health-eval-list"></div>
+                  </article>
+
+                  <article class="panel health-history-panel">
+                    <div class="panel__header">
+                      <h3>Historique médical</h3>
+                      <span class="tag">Traçabilité</span>
+                    </div>
+                    <div class="health-history-list" id="health-history-list"></div>
+                  </article>
+
+                  <article class="panel health-monitor-panel">
+                    <div class="panel__header">
+                      <h3>Centre de monitoring</h3>
+                      <span class="tag">Observation physiologique</span>
+                    </div>
+                    <div class="health-monitor-shell">
+                      <div class="health-body-map" id="health-body-map">
+                        <div class="health-body-silhouette" aria-hidden="true">
+                          <div class="health-body-silhouette__head"></div>
+                          <div class="health-body-silhouette__torso"></div>
+                          <div class="health-body-silhouette__arms"></div>
+                          <div class="health-body-silhouette__legs"></div>
+                        </div>
+                        <button class="health-marker health-marker--brain" data-health-marker-id="brain">Cerveau</button>
+                        <button class="health-marker health-marker--eyes" data-health-marker-id="eyes">Yeux</button>
+                        <button class="health-marker health-marker--heart" data-health-marker-id="heart">Cœur</button>
+                        <button class="health-marker health-marker--hands" data-health-marker-id="hands">Mains</button>
+                      </div>
+                      <div class="health-monitor-copy">
+                        <p>
+                          Passez sur une zone du corps pour afficher l’évaluation en cours. Les indicateurs se mettent à jour en temps réel selon votre activité.
+                        </p>
+                        <button type="button" class="button button--secondary" id="health-recommend-button">
+                          J'accepte les recommandations
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="health-side">
+                  <article class="panel health-treatment-panel">
+                    <div class="panel__header">
+                      <h3>Médicaments attribués</h3>
+                      <span class="tag">Distribution médicale</span>
+                    </div>
+                    <div class="health-treatment-grid">
+                      <div class="health-list-block">
+                        <h4>Traitement actuel</h4>
+                        <div class="health-list" id="health-treatment-list"></div>
+                      </div>
+                      <div class="health-list-block">
+                        <h4>Dossier génétique</h4>
+                        <div class="health-list" id="health-genetics-list"></div>
+                      </div>
+                    </div>
+                    <div class="health-renewal" id="health-renewal">
+                      Prochaine distribution : 12/06/1984
+                    </div>
+                  </article>
+
+                  <article class="panel health-surveillance-panel">
+                    <div class="panel__header">
+                      <h3>Surveillance sanitaire</h3>
+                      <span class="tag">Données récentes</span>
+                    </div>
+                    <div class="health-surveillance-list" id="health-surveillance-list"></div>
+                  </article>
+
+                  <article class="panel health-index-panel">
+                    <div class="panel__header">
+                      <h3>Indice de conformité biologique</h3>
+                      <span class="tag">Évaluation</span>
+                    </div>
+                    <div class="health-index-score" id="health-index-score">87%</div>
+                    <div class="health-index-columns">
+                      <div class="health-list-block">
+                        <h4>Facteurs positifs</h4>
+                        <div class="health-list" id="health-positive-list"></div>
+                      </div>
+                      <div class="health-list-block">
+                        <h4>Facteurs négatifs</h4>
+                        <div class="health-list" id="health-negative-list"></div>
+                      </div>
+                    </div>
+                    <div class="health-sleep-card" id="health-sleep-card"></div>
+                    <div class="health-incident-card" id="health-incident-card"></div>
+                  </article>
+
+                  <article class="panel health-confidential-panel">
+                    <div class="panel__header">
+                      <h3>Rapport confidentiel</h3>
+                      <span class="tag">Réservé au système</span>
+                    </div>
+                    <div class="health-confidential-report" id="health-confidential-report"></div>
+                    <div class="health-predictions-panel" id="health-predictions-panel" hidden>
+                      <h4>Prédictions</h4>
+                      <div class="health-list" id="health-predictions-list"></div>
+                      <p class="health-predictions-note">
+                        Le système vous connaît mieux que vous-même.
+                      </p>
+                    </div>
+                  </article>
+
+                  <article class="panel health-viewer-panel">
+                    <div class="panel__header">
+                      <h3 id="health-viewer-title">Console médicale</h3>
+                      <span class="tag" id="health-viewer-state">Observation passive</span>
+                    </div>
+                    <div class="health-viewer" id="health-viewer">
+                      Sélectionnez un dossier médical ou une zone du corps pour afficher l’analyse en cours.
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </section>
+
+            <!-- Vue Messagerie -->
+            <section class="portal-view" data-view="messages">
+              <section class="messaging-shell">
+                <article class="panel messaging-panel" data-module="messages">
+                  <div class="panel__header">
+                    <h3>Messagerie</h3>
+                    <span class="tag">Canal filtré</span>
+                  </div>
+                  <p>Correspondance approuvée, fils effacés, fragments reclassifiés.</p>
+                  <div class="action-row">
+                    <button
+                      class="button button--secondary action-button"
+                      data-action="message-open"
+                      data-score="-2"
+                    >
+                      Ouvrir les messages
+                    </button>
+                    <button
+                      class="button button--ghost action-button"
+                      data-action="message-hidden"
+                      data-score="-8"
+                    >
+                      Lire un message supprimé
+                    </button>
+                    <button
+                      class="button button--secondary action-button"
+                      data-action="message-comply"
+                      data-score="1"
+                    >
+                      Répondre loyalement
+                    </button>
+                  </div>
+                  <div class="message-thread-list" id="message-thread-list"></div>
+                </article>
+
+                <article class="panel message-viewer-panel">
+                  <div class="panel__header">
+                    <h3 id="message-viewer-title">Conversation sélectionnée</h3>
+                    <span class="tag" id="message-viewer-state">Filtrage standard</span>
+                  </div>
+                  <div class="message-viewer" id="message-viewer">
+                    Sélectionnez une conversation pour afficher le fil complet. Certains échanges peuvent avoir été altérés.
+                  </div>
+                </article>
+              </section>
+            </section>
+
+            <!-- Vue Rationnement -->
+            <section class="portal-view" data-view="ration">
+              <section class="ration-shell">
+                <div class="ration-main">
+                  <article class="panel ration-status-panel">
+                    <div class="panel__header">
+                      <h3>Ministère de l'Abondance</h3>
+                      <span class="tag">Allocation</span>
+                    </div>
+                    <p class="ration-slogan">"La pénurie est une forme de prospérité."</p>
+                    <div class="ration-status-grid">
+                      <div class="ration-field">
+                        <span>Niveau citoyen</span>
+                        <strong id="ration-level-display">Standard</strong>
+                      </div>
+                      <div class="ration-field">
+                        <span>Autorisation actuelle</span>
+                        <strong id="ration-allocation-status">Rations normales</strong>
+                      </div>
+                      <div class="ration-field">
+                        <span>Dernier recalcul</span>
+                        <strong id="ration-last-update">Ce matin, 06:12</strong>
+                      </div>
+                      <div class="ration-field">
+                        <span>Risque de consommation</span>
+                        <strong id="ration-consumption-risk">Modéré</strong>
+                      </div>
+                    </div>
+                    <div class="ration-allocation-grid" id="ration-allocation-grid"></div>
+                  </article>
+
+                  <article class="panel ration-voucher-panel">
+                    <div class="panel__header">
+                      <h3>Bons de consommation</h3>
+                      <span class="tag">Distribution filtrée</span>
+                    </div>
+                    <div class="ration-voucher-columns">
+                      <div class="ration-voucher-block">
+                        <h4>Bons actifs</h4>
+                        <div class="ration-token-list" id="ration-active-vouchers"></div>
+                      </div>
+                      <div class="ration-voucher-block">
+                        <h4>Bons suspendus</h4>
+                        <div class="ration-token-list" id="ration-suspended-vouchers"></div>
+                        <p class="ration-suspended-reason" id="ration-suspended-reason">
+                          Niveau de confiance insuffisant.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="action-row">
+                      <button
+                        class="button button--secondary action-button"
+                        data-action="ration-confirm"
+                        data-score="2"
+                      >
+                        Confirmer la ration
+                      </button>
+                      <button
+                        class="button button--ghost action-button"
+                        data-action="ration-complaint"
+                        data-score="-5"
+                      >
+                        Questionner la baisse
+                      </button>
+                      <button
+                        class="button button--secondary action-button"
+                        data-action="ration-responsible"
+                        data-score="1"
+                      >
+                        Réduire volontairement
+                      </button>
+                    </div>
+                  </article>
+
+                  <article class="panel ration-history-panel">
+                    <div class="panel__header">
+                      <h3>Historique du rationnement</h3>
+                      <span class="tag">Traçabilité</span>
+                    </div>
+                    <div class="ration-history-list" id="ration-history-list"></div>
+                  </article>
+
+                  <article class="panel ration-request-panel">
+                    <div class="panel__header">
+                      <h3>Demande exceptionnelle</h3>
+                      <span class="tag">Réexamen</span>
+                    </div>
+                    <form class="ration-request-form" id="ration-request-form">
+                      <label class="ration-label">
+                        <span>Motif</span>
+                        <select id="ration-request-reason" name="reason">
+                          <option value="famille">Famille nombreuse</option>
+                          <option value="sante">Santé</option>
+                          <option value="travail">Travail</option>
+                          <option value="autre">Autre</option>
+                        </select>
+                      </label>
+                      <button type="submit" class="button button--secondary" id="ration-request-submit">
+                        Demander des rations supplémentaires
+                      </button>
+                    </form>
+                    <div class="ration-request-log" id="ration-request-log">
+                      Aucune demande exceptionnelle en cours. Toute requête sera comparée à votre loyauté et à vos habitudes de consommation.
+                    </div>
+                  </article>
+                </div>
+
+                <div class="ration-side">
+                  <article class="panel ration-guilt-panel">
+                    <div class="panel__header">
+                      <h3>Consommation nationale aujourd'hui</h3>
+                      <span class="tag">Comparaison</span>
+                    </div>
+                    <div class="ration-guilt-grid" id="ration-national-consumption"></div>
+                    <div class="ration-guilt-grid ration-guilt-grid--single">
+                      <div class="ration-guilt-field ration-guilt-field--alert">
+                        <span>Votre consommation</span>
+                        <strong id="ration-user-consumption">103%</strong>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="panel ration-restriction-panel">
+                    <div class="panel__header">
+                      <h3>Restrictions temporaires</h3>
+                      <span class="tag">Besoin national</span>
+                    </div>
+                    <ul class="ration-restriction-list" id="ration-restrictions-list"></ul>
+                  </article>
+
+                  <article class="panel ration-catalog-panel">
+                    <div class="panel__header">
+                      <h3>Catalogue disponible</h3>
+                      <span class="tag">Biens autorisés</span>
+                    </div>
+                    <div class="ration-catalog-grid" id="ration-catalog-grid"></div>
+                  </article>
+
+                  <article class="panel ration-analysis-panel">
+                    <div class="panel__header">
+                      <h3>Analyse des habitudes</h3>
+                      <span class="tag">Évaluation</span>
+                    </div>
+                    <div class="ration-analysis-grid">
+                      <div class="ration-analysis-block">
+                        <h4>Rapport citoyen</h4>
+                        <div class="ration-analysis-list" id="ration-analysis-list"></div>
+                      </div>
+                      <div class="ration-analysis-block">
+                        <h4>Demandes refusées</h4>
+                        <div class="ration-analysis-list" id="ration-refused-list"></div>
+                      </div>
+                    </div>
+                    <div class="ration-reward-card">
+                      <span>Récompense obtenue</span>
+                      <strong id="ration-reward-name">Consommateur Responsable</strong>
+                      <p id="ration-reward-note">
+                        Attribuée aux citoyens ayant réduit volontairement leur consommation de 15 %.
+                      </p>
+                    </div>
+                    <div class="ration-observed-panel" id="ration-observed-panel" hidden>
+                      <h4>Consommation observée</h4>
+                      <div class="ration-analysis-list" id="ration-observed-list"></div>
+                    </div>
+                  </article>
+
+                  <article class="panel ration-impact-panel">
+                    <div class="panel__header">
+                      <h3>Impact du score citoyen</h3>
+                      <span class="tag">Hiérarchie</span>
+                    </div>
+                    <div class="ration-score-scale" id="ration-score-scale"></div>
+                  </article>
+
+                  <article class="panel ration-viewer-panel">
+                    <div class="panel__header">
+                      <h3 id="ration-viewer-title">Console du rationnement</h3>
+                      <span class="tag" id="ration-viewer-state">Observation passive</span>
+                    </div>
+                    <div class="ration-viewer" id="ration-viewer">
+                      Sélectionnez une ligne du registre de rationnement pour afficher le détail complet de la distribution.
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </section>
+
+            <!-- Vue Historique des achats -->
+            <section class="portal-view" data-view="purchase-history">
+              <article class="panel">
+                <div class="panel__header">
+                  <h3>Historique des achats</h3>
+                  <span class="tag">Registre marchand</span>
+                </div>
+                <div class="history-list" id="purchase-history-list"></div>
+              </article>
+            </section>
+
+            <!-- Vue Déplacements -->
+            <section class="portal-view" data-view="travel">
+              <section class="travel-shell">
+                <div class="travel-main">
+                  <article class="panel travel-status-panel">
+                    <div class="panel__header">
+                      <h3>Ministère de la Mobilité Citoyenne</h3>
+                      <span class="tag">Contrôle</span>
+                    </div>
+                    <p class="travel-slogan">"Le déplacement est un privilège, pas un droit."</p>
+                    <div class="travel-status-grid">
+                      <div class="travel-field">
+                        <span>Niveau citoyen</span>
+                        <strong id="travel-level-display">Standard</strong>
+                      </div>
+                      <div class="travel-field">
+                        <span>Autorisation actuelle</span>
+                        <strong id="travel-authorization">Limitée</strong>
+                      </div>
+                      <div class="travel-field">
+                        <span>Zone de résidence</span>
+                        <strong id="travel-residence">District 12</strong>
+                      </div>
+                      <div class="travel-field">
+                        <span>Rayon autorisé</span>
+                        <strong id="travel-radius">15 km</strong>
+                      </div>
+                      <div class="travel-field">
+                        <span>Dernier contrôle</span>
+                        <strong id="travel-last-check">Il y a 2 heures</strong>
+                      </div>
+                      <div class="travel-field">
+                        <span>Risque comportemental</span>
+                        <strong id="travel-risk">Faible</strong>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="panel travel-request-panel">
+                    <div class="panel__header">
+                      <h3>Demande d'autorisation de déplacement</h3>
+                      <span class="tag">Formulaire</span>
+                    </div>
+                    <form class="travel-request-form" id="travel-request-form">
+                      <label class="travel-label">
+                        <span>Destination</span>
+                        <select id="travel-destination" name="destination">
+                          <option value="district-voisin">District voisin</option>
+                          <option value="centre-ville">Centre-ville</option>
+                          <option value="ministere">Ministère</option>
+                          <option value="hopital">Hôpital</option>
+                          <option value="zone-industrielle">Zone industrielle</option>
+                          <option value="autre">Autre</option>
+                        </select>
+                      </label>
+                      <label class="travel-label">
+                        <span>Motif</span>
+                        <select id="travel-reason" name="reason">
+                          <option value="travail">Travail</option>
+                          <option value="sante">Santé</option>
+                          <option value="familial">Visite familiale</option>
+                          <option value="patriotique">Activité patriotique</option>
+                          <option value="formation">Formation</option>
+                        </select>
+                      </label>
+                      <label class="travel-label">
+                        <span>Durée</span>
+                        <select id="travel-duration" name="duration">
+                          <option value="1h">1 heure</option>
+                          <option value="4h">4 heures</option>
+                          <option value="24h">24 heures</option>
+                          <option value="72h">72 heures</option>
+                        </select>
+                      </label>
+                      <button type="submit" class="button button--secondary" id="travel-submit-button">
+                        Demander une autorisation
+                      </button>
+                    </form>
+                    <div class="travel-request-log" id="travel-request-log">
+                      Aucune demande active. Toute requête sera comparée à votre score citoyen et à vos archives.
+                    </div>
+                  </article>
+
+                  <article class="panel travel-history-panel">
+                    <div class="panel__header">
+                      <h3>Historique des déplacements</h3>
+                      <span class="tag">Traçabilité</span>
+                    </div>
+                    <div class="travel-history-list" id="travel-history-list"></div>
+                  </article>
+                </div>
+
+                <div class="travel-side">
+                  <article class="panel travel-alert-panel">
+                    <div class="panel__header">
+                      <h3>Alertes comportementales</h3>
+                      <span class="tag">Signalements</span>
+                    </div>
+                    <ul class="travel-alert-list" id="travel-alert-list"></ul>
+                  </article>
+
+                  <article class="panel travel-map-panel">
+                    <div class="panel__header">
+                      <h3>Carte des zones</h3>
+                      <span class="tag">Accréditation</span>
+                    </div>
+                    <p>Cliquez sur une zone pour consulter son niveau d'accès.</p>
+                    <div class="travel-zone-grid" id="travel-zone-grid"></div>
+                    <button class="button button--ghost" id="travel-scan-button">
+                      Scanner ma position
+                    </button>
+                    <div class="travel-scan-status" id="travel-scan-status">
+                      Aucune localisation en cours.
+                    </div>
+                  </article>
+
+                  <article class="panel travel-permit-panel">
+                    <div class="panel__header">
+                      <h3>Permis de circulation</h3>
+                      <span class="tag">Numérique</span>
+                    </div>
+                    <div class="travel-permit-card">
+                      <p class="hero-panel__eyebrow">Permis de circulation</p>
+                      <h4 id="travel-permit-citizen">Citoyen : BB-0000</h4>
+                      <div class="travel-permit-grid">
+                        <div class="travel-permit-row">
+                          <span>Niveau</span>
+                          <strong id="travel-permit-level">Standard</strong>
+                        </div>
+                        <div class="travel-permit-row">
+                          <span>Zone autorisée</span>
+                          <strong id="travel-permit-zones">Districts 11, 12 et 13</strong>
+                        </div>
+                        <div class="travel-permit-row">
+                          <span>Expiration</span>
+                          <strong id="travel-permit-expiry">09/06/1984</strong>
+                        </div>
+                      </div>
+                      <p class="travel-permit-warning">Toute infraction sera sanctionnée.</p>
+                    </div>
+                    <div class="travel-level-scale" id="travel-level-scale"></div>
+                    <div class="action-row">
+                      <button
+                        class="button button--secondary action-button"
+                        data-action="travel-limit"
+                        data-score="1"
+                      >
+                        Limiter volontairement mes déplacements
+                      </button>
+                    </div>
+                  </article>
+
+                  <article class="panel travel-viewer-panel">
+                    <div class="panel__header">
+                      <h3 id="travel-viewer-title">Console de mobilité</h3>
+                      <span class="tag" id="travel-viewer-state">Observation passive</span>
+                    </div>
+                    <div class="travel-viewer" id="travel-viewer">
+                      Sélectionnez un trajet, une zone ou envoyez une demande pour consulter la réponse du système central.
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </section>
+
+            <!-- Vue Archives -->
+            <section class="portal-view" data-view="archives">
+              <section class="archive-shell">
+                <div class="archive-main">
+                  <article class="panel archive-command-panel">
+                    <div class="panel__header">
+                      <h3>Ministère de la Vérité</h3>
+                      <span class="tag">Centre National des Archives Historiques</span>
+                    </div>
+                    <p class="archive-slogan" id="archive-slogan">
+                      "Qui contrôle le passé contrôle l'avenir."
+                    </p>
+                    <form id="archive-search-form" class="archive-search-form">
+                      <input
+                        type="search"
+                        id="archive-search-input"
+                        placeholder="Rechercher dans les archives nationales..."
+                        aria-label="Rechercher dans les archives"
+                      />
+                      <button type="submit" class="button button--secondary">Consulter</button>
+                    </form>
+                    <div class="archive-suggestion-row" id="archive-suggestion-row">
+                      <button class="archive-suggestion" type="button" data-archive-query="Production nationale">Production nationale</button>
+                      <button class="archive-suggestion" type="button" data-archive-query="Guerre Eurasie">Guerre Eurasie</button>
+                      <button class="archive-suggestion" type="button" data-archive-query="Histoire officielle">Histoire officielle</button>
+                      <button class="archive-suggestion" type="button" data-archive-query="Révision démographique">Révision démographique</button>
+                      <button class="archive-suggestion" type="button" data-archive-query="Révision Historique">Révision Historique</button>
+                      <button class="archive-suggestion" type="button" data-archive-query="Ministère de l'Amour">Ministère de l'Amour</button>
+                    </div>
+                    <div class="search-meta archive-search-notice" id="archive-search-notice">
+                      Moteur d'archives prêt. Toute consultation est conservée, comparée et réévaluée.
+                    </div>
+                  </article>
+
+                  <section class="archive-board-grid">
+                    <article class="panel archive-recent-panel">
+                      <div class="panel__header">
+                        <h3>Documents récents</h3>
+                        <span class="tag">Diffusion</span>
+                      </div>
+                      <div class="archive-mini-list" id="archive-recent-list"></div>
+                    </article>
+
+                    <article class="panel archive-popular-panel">
+                      <div class="panel__header">
+                        <h3>Archives populaires</h3>
+                        <span class="tag">Recommandées</span>
+                      </div>
+                      <div class="archive-mini-list" id="archive-popular-list"></div>
+                    </article>
+                  </section>
+
+                  <article class="panel archive-contradiction-panel">
+                    <div class="panel__header">
+                      <h3>Contradictions cachées</h3>
+                      <span class="tag">Incohérences</span>
+                    </div>
+                    <div class="archive-contradiction-list" id="archive-contradiction-list"></div>
+                  </article>
+
+                  <section class="archive-board-grid">
+                    <article class="panel archive-timeline-panel">
+                      <div class="panel__header">
+                        <h3>Chronologie officielle</h3>
+                        <span class="tag">Version active</span>
+                      </div>
+                      <div class="archive-timeline-list" id="archive-timeline-list"></div>
+                    </article>
+
+                    <article class="panel archive-journal-panel">
+                      <div class="panel__header">
+                        <h3>Archives de journaux</h3>
+                        <span class="tag">Presse</span>
+                      </div>
+                      <div class="archive-journal-list" id="archive-journal-list"></div>
+                    </article>
+                  </section>
+                </div>
+
+                <div class="archive-side">
+                  <article class="panel archive-results-panel">
+                    <div class="panel__header">
+                      <h3>Résultats archivistiques</h3>
+                      <span class="tag">Consultation</span>
+                    </div>
+                    <div class="search-meta" id="archive-results-meta">
+                      Registres synchronisés. Les dossiers sensibles peuvent apparaître, disparaître ou se corriger d'eux-mêmes.
+                    </div>
+                    <div class="search-results" id="archive-results"></div>
+                  </article>
+
+                  <article class="panel archive-photo-panel">
+                    <div class="panel__header">
+                      <h3>Archives photographiques</h3>
+                      <span class="tag">Images</span>
+                    </div>
+                    <div class="archive-photo-grid" id="archive-photo-grid"></div>
+                  </article>
+
+                  <article class="panel archive-history-panel">
+                    <div class="panel__header">
+                      <h3>Historique de consultation</h3>
+                      <span class="tag">Journalisé</span>
+                    </div>
+                    <div class="archive-history-list" id="archive-history-list"></div>
+                  </article>
+
+                  <article class="panel archive-secret-panel">
+                    <div class="panel__header">
+                      <h3>Section Winston Smith</h3>
+                      <span class="tag">Non indexée</span>
+                    </div>
+                    <div class="archive-secret-body" id="archive-secret-body"></div>
+                  </article>
+
+                  <article class="panel archive-viewer-panel">
+                    <div class="panel__header">
+                      <h3 id="archive-viewer-title">Visionneuse des archives</h3>
+                      <span class="tag" id="archive-viewer-state">Observation passive</span>
+                    </div>
+                    <div class="archive-document-viewer" id="archive-document-viewer">
+                      Sélectionnez une archive, une photographie ou une trace historique pour consulter la version autorisée.
+                    </div>
+                    <button
+                      type="button"
+                      class="quest-hotspot quest-hotspot--archives"
+                      id="quest-hotspot-archives"
+                      data-hotspot-record-id="protocole-1013-salle"
+                      hidden
+                      aria-label="Anomalie de conservation"
+                    ></button>
+                  </article>
+                </div>
+              </section>
+            </section>
+
+            <!-- Vue Salle 101 -->
+            <section class="portal-view" data-view="room-101">
+              <section class="room101-shell">
+                <article class="panel room101-panel">
+                  <div class="panel__header">
+                    <h3>Salle 101</h3>
+                    <span class="tag">Non indexée</span>
+                  </div>
+                  <p class="room101-lead">
+                    Cette section n'apparaît dans aucun plan officiel. Toute consultation y est
+                    irréversible.
+                  </p>
+                  <div class="room101-state" id="room101-warning">
+                    ACCÈS REFUSÉ. NIVEAU D'AUTORISATION INSUFFISANT.
+                  </div>
+                  <div class="room101-dossier" id="room101-dossier">
+                    La Salle 101 existe. Son contenu reste verrouillé tant que les anomalies
+                    administratives n'ont pas été consolidées par le système.
+                  </div>
+                  <div class="action-row">
+                    <button class="button button--secondary" id="room101-open-button">
+                      Consulter le dossier
+                    </button>
+                  </div>
+                </article>
+              </section>
+            </section>
+
+            <!-- Vue Centre de contrôle -->
+            <section class="portal-view" data-view="control">
+              <section class="control-shell">
+                <article class="panel control-panel">
+                  <div class="panel__header">
+                    <h3>Centre de contrôle</h3>
+                    <span class="tag">Conformité</span>
+                  </div>
+                  <p>
+                    Propagande officielle, signalements volontaires et exercices collectifs de loyauté.
+                  </p>
+                  <div class="action-row">
+                    <button
+                      class="button button--ghost action-button"
+                      data-action="control-view"
+                      data-score="-7"
+                    >
+                      Ouvrir la console profonde
+                    </button>
+                  </div>
+                </article>
+
+                <article class="panel control-panel">
+                  <div class="panel__header">
+                    <h3>Propagande officielle</h3>
+                    <span class="tag">Diffusion</span>
+                  </div>
+                  <p>Visionnage du bulletin vidéo autorisé par le Ministère de la Vérité.</p>
+                  <div class="action-row">
+                    <button
+                      class="button button--secondary action-button"
+                      data-action="control-propaganda"
+                      data-score="1"
+                    >
+                      Regarder la vidéo officielle
+                    </button>
+                  </div>
+                  <div class="control-status" id="control-propaganda-status">
+                    Aucune diffusion officielle consultée aujourd'hui.
+                  </div>
+                </article>
+
+                <article class="panel control-panel">
+                  <div class="panel__header">
+                    <h3>Deux Minutes de la Haine</h3>
+                    <span class="tag">Participation</span>
+                  </div>
+                  <p>Cliquez rapidement sur le portrait de l'ennemi du Parti jusqu'à validation.</p>
+                  <div class="action-row">
+                    <button class="button button--secondary" id="hate-start-button">
+                      Participer à l'événement
+                    </button>
+                  </div>
+                  <button class="hate-target" id="hate-target-button" hidden>
+                    ENNEMI DU PARTI
+                  </button>
+                  <div class="control-status" id="control-hate-status">
+                    Participation non enregistrée.
+                  </div>
+                </article>
+
+                <article class="panel control-panel">
+                  <div class="panel__header">
+                    <h3>Signalement volontaire</h3>
+                    <span class="tag">Déclaration</span>
+                  </div>
+                  <p>Signalez un comportement suspect pour contribuer à la stabilité collective.</p>
+                  <div class="action-row">
+                    <button
+                      class="button button--secondary action-button"
+                      data-action="report-suspicious"
+                      data-score="1"
+                    >
+                      Signaler un comportement suspect
+                    </button>
+                  </div>
+                  <div class="control-status" id="control-report-status">
+                    Aucun signalement exemplaire transmis.
+                  </div>
+                </article>
+              </section>
+            </section>
+
+            <!-- Vue Serment citoyen -->
+            <section class="portal-view" data-view="oath">
+              <article class="panel module-card" data-module="oath">
+                <div class="panel__header">
+                  <h3>Serment citoyen</h3>
+                  <span class="tag">Voix</span>
+                </div>
+                <p>
+                  Lecture surveillée du serment. Le micro n'est utilisé que si vous
+                  l'autorisez explicitement.
+                </p>
+                <div class="oath-text" id="oath-text">
+                  “Je confie ma mémoire, ma voix, mon temps et ma sécurité à Big Brother.
+                  Je choisis l'ordre contre le doute et j'abandonne la
+                  <span class="redacted-word" data-redact-word="liberté">liberté</span>
+                  pour la paix.”
+                </div>
+                <div class="action-row">
+                  <button class="button button--secondary" id="oath-button">Lire le serment citoyen</button>
+                </div>
+                <div class="voice-status" id="voice-status">Aucune analyse vocale en cours.</div>
+              </article>
+            </section>
+
+            <!-- Vue Traces résiduelles -->
+            <section class="portal-view" data-view="ghost">
+              <article class="panel ghost-panel" id="ghost-panel">
+                <div class="panel__header">
+                  <h3>Traces résiduelles</h3>
+                  <span class="tag">Corruption</span>
+                </div>
+                <div class="ghost-panel__body">
+                  <p id="ghost-message">
+                    Aucun fragment non conforme détecté. L'intégrité des archives est totale.
+                  </p>
+                  <div class="clue-strip" id="clue-strip">
+                    <span>Winston Smith : 0/3 fragments</span>
+                  </div>
+                  <div class="dossier-reconstruction" id="dossier-reconstruction" hidden></div>
+                  <button class="button button--ghost hidden-button" id="resistance-button">
+                    Déchiffrer les traces
+                  </button>
+                </div>
+              </article>
+            </section>
+          </div>
+        </section>
+
+        <!-- Blocage critique de confiance -->
+        <div class="trust-lockdown" id="trust-lockdown" hidden>
+          <article class="trust-lockdown__card panel">
+            <div class="panel__header">
+              <h3>Épreuve obligatoire de réhabilitation</h3>
+              <span class="tag">Confiance critique</span>
+            </div>
+            <p class="trust-lockdown__score" id="trust-lockdown-score">
+              Confiance citoyenne insuffisante. Tous les accès sont suspendus.
+            </p>
+            <div class="trust-lockdown__status" id="trust-lockdown-status">
+              Votre dossier est descendu sous le seuil de 200. Une démonstration de loyauté est requise.
+            </div>
+            <div class="trust-lockdown__progress-shell">
+              <div class="trust-lockdown__progress-label" id="trust-lockdown-step-label">ÉTAPE 1/3 • Convocation</div>
+              <div class="trust-lockdown__progress-bar">
+                <div class="trust-lockdown__progress-fill" id="trust-lockdown-progress"></div>
+              </div>
+            </div>
+            <div class="trust-lockdown__log" id="trust-lockdown-log">
+              <p>Le Ministère de l'Amour exige une correction immédiate de votre profil.</p>
+            </div>
+            <div class="trust-lockdown__actions">
+              <button class="button button--primary" id="trust-lockdown-action">
+                Commencer l'épreuve obligatoire
+              </button>
+              <button class="hate-target trust-lockdown__target" id="trust-lockdown-target" hidden>
+                IMPACTS CIVIQUES 0/14
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Écran de fin -->
+      <section class="screen" id="ending-screen" aria-hidden="true">
+        <div class="finale-card">
+          <p class="hero-panel__eyebrow">CLÔTURE TERMINALE DU DOSSIER</p>
+          <h2>SALLE 101 TRAITÉE</h2>
+          <p class="finale-card__lead" id="ending-summary">
+            Le registre central confirme la clôture de la procédure terminale.
+          </p>
+
+          <div class="finale-grid">
+            <article class="finale-block">
+              <span>STATUT</span>
+              <strong>PROCÉDURE ACCOMPLIE</strong>
+              <p>
+                L'identité divergente a été reclassée. Le portail ne signale plus aucune incohérence exploitable.
+              </p>
+            </article>
+            <article class="finale-block">
+              <span>PROFIL FINAL</span>
+              <strong id="ending-citizen-label">CITOYEN 6079</strong>
+              <p id="ending-score-label">
+                Confiance stabilisée. Le dossier a été réintégré dans l'ordre administratif.
+              </p>
+            </article>
+            <article class="finale-block">
+              <span>RÉSULTAT</span>
+              <strong>PARCOURS TERMINÉ</strong>
+              <p>
+                Vous avez atteint la dernière couche du système. L'expérience est terminée.
+              </p>
+            </article>
+            <article class="finale-block">
+              <span>TRACE CONSERVÉE</span>
+              <strong id="ending-fragment-label">FRAGMENTS ARCHIVÉS</strong>
+              <p>
+                Les traces récupérées subsistent uniquement comme preuve d'une anomalie désormais neutralisée.
+              </p>
+            </article>
+          </div>
+
+          <div class="finale-terminal" id="ending-terminal">
+            <p>Réattribution du citoyen en cours...</p>
+            <p>Nettoyage des communications non conformes...</p>
+            <p>Révision historique finalisée...</p>
+            <p>Le Parti vous remercie de votre coopération.</p>
+          </div>
+
+          <div class="action-row">
+            <button class="button button--primary" id="ending-explain-button">
+              Lire le rapport final
+            </button>
+            <button class="button button--ghost" id="ending-return-button">
+              Revenir au portail archivé
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Écran de révélation -->
+      <section class="screen" id="reveal-screen" aria-hidden="true">
+        <div class="reveal-card">
+          <p class="hero-panel__eyebrow">RUPTURE DE L'ILLUSION</p>
+          <h2>Cette interface simulait une société de surveillance totale.</h2>
+          <p>
+            Vous venez de traverser un faux portail où tout semblait utile :
+            banque, santé, travail, mobilité, sécurité. C'est précisément ainsi
+            que la surveillance devient acceptable.
+          </p>
+          <p>
+            L'expérience parle de collecte de données, de notation sociale,
+            d'opacité algorithmique, de manipulation politique et de perte de vie
+            privée. Quand chaque geste est mesuré, l'autocensure remplace peu à peu
+            la liberté individuelle.
+          </p>
+          <p>
+            Winston Smith apparaît ici comme une faille humaine dans la machine :
+            un rappel que résister commence parfois par remarquer ce qui nous paraît
+            “normal”.
+          </p>
+          <button class="button button--primary" id="restart-button">Revenir au portail</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Flux caméra et scripts -->
+    <video
+      id="camera-feed"
+      class="camera-feed"
+      autoplay
+      playsinline
+      muted
+      aria-hidden="true"
+    ></video>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
